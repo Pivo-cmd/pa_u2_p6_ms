@@ -9,5 +9,5 @@ public interface EstudianteRepositrory {
 
     public void actualizar(Estudiante estudiante);
 
-    public void eliminar(Estudiante estudiante);
+    public void eliminar(Integer id);
 }
