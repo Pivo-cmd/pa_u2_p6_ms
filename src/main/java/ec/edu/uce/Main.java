@@ -1,6 +1,7 @@
 package ec.edu.uce;
 
-import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -14,24 +15,32 @@ public class Main {
 
     public static class App implements QuarkusApplication {
         @Inject
-        private EstudianteService service;
-
-         // private Estudiante e1;
+        private ProfesorService service;
         @Override
         public int run(String... args) {
             System.out.println("\n" + "Conectandose a base de datos" + "\n");
-            /*
-              e1 = new Estudiante();
-              e1.setGenero("Mujer");
-              e1.setNombre("Eva");
-              e1.setApellido("Ramirez");
-              e1.setFechaNacimiento(LocalDate.of(2000, 1, 1));
-              e1.setCedula("172840129");
-              this.service.guardar(e1);
-            */
+            Profesor p1 = new Profesor();
+            
+            p1.setCedula("145678912");
+            p1.setNombre("Martha");
+            p1.setApellido("Rodriguez");
+            p1.setGenero("Femenino");
+            p1.setSalario(1255.00);
+            p1.setTitulo("Licenciatura");
+            p1.setDepartamento("Letras");
+            p1.setCorreo("RodriguezMartha@temp.org");
+            this.service.guardar(p1);
+  
+            this.service.buscarTodos();
+            this.service.consultarPorNombre("michael");
+            //No es apellido, esto para una prueba de resistencia a fallo de busqueda
+            this.service.consultarPorApellido("eva");
+            this.service.consultarPorCedula("17410901");
+            this.service.consultarPorSalario(1200.0);
+            this.service.consultarPorTitulo("INGENIERO");
+            this.service.consultarPorDepartamento("sisTEMAs");
+            this.service.consultarPorCorreo("GonzalesEdu@temp.org");
 
-            this.service.consultarPorNombre("Maria");
-            this.service.consultarPorCedula("172840129");
             return 0;
         }
     }
