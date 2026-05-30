@@ -39,7 +39,8 @@ public class EstudianteRepositoryImpl implements EstudianteRepositrory {
         this.entityManager.remove(this.seleccionar_Id(id));
     }
     
-    //Typed Query
+    // 1 Query (JPQL)
+    // 1.1Typed Query
 
     @Override
     public List<Estudiante> seleccionarTodo() {
@@ -65,9 +66,9 @@ public class EstudianteRepositoryImpl implements EstudianteRepositrory {
         // return miQuery.getResultStream().findFirst().orElse(null);
         return miQuery.getResultList().getFirst();
     }
-    //  1 Query (JPQL)
-    //  1.1 Named Query
+    //  1.2 Named Query
     @Override
+    @SuppressWarnings("unchecked")
     public List<Estudiante> seleccionar_Genero(String genero) {
         Query myQuery = this.entityManager.createNamedQuery("Estudiante.buscarPorGenero");
         myQuery.setParameter("genero", genero);
@@ -93,5 +94,13 @@ public class EstudianteRepositoryImpl implements EstudianteRepositrory {
     public Long seleccionar_contar() {
         TypedQuery<Long> myQuery = this.entityManager.createNamedQuery("Estudiante.contar", Long.class);
         return myQuery.getSingleResult();
+    }
+    //Native Query
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Estudiante> seleccionarTodo_Native() {
+        Query myQuery = this.entityManager.createNativeQuery
+        ("SELECT * FROM estudiante", Estudiante.class);
+        return myQuery.getResultList();
     }
 }

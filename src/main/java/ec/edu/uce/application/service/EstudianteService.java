@@ -63,4 +63,11 @@ public class EstudianteService {
     public void contar() {
         System.out.println("Total de estudiantes: " + this.estudianteRepositoryImpl.seleccionar_contar());
     }
+
+    public void consultarTodo_Native() {
+        for (Estudiante e : this.estudianteRepositoryImpl.seleccionarTodo_Native()) {
+            System.out.println(e);
+        }
+    }
+
 }

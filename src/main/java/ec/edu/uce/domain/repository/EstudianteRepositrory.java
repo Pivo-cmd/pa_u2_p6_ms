@@ -27,4 +27,6 @@ public interface EstudianteRepositrory {
     public List<Estudiante> seleccionar_Rango_Fechas(LocalDate fechaInicio, LocalDate fechaFin);
 
     public Long seleccionar_contar();
+
+    public List<Estudiante> seleccionarTodo_Native();
 }

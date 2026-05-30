@@ -31,11 +31,7 @@ public class Main {
               this.service.guardar(e1);
             */
 
-            this.service.consultarPorGenero("Mujer");
-            this.service.consultarPorGenero_Typed("Hombre");
-            this.service.consultarPorRangoFechas(java.time.LocalDate.of(2000, 1, 1), java.time.LocalDate.of(2004, 12, 31));
-            this.service.contar();
-
+            this.service.consultarTodo_Native();
             return 0;
         }
     }
