@@ -6,6 +6,7 @@ import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepositrory;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.persistence.Query;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
@@ -37,6 +38,8 @@ public class EstudianteRepositoryImpl implements EstudianteRepositrory {
     public void eliminar(Integer id) {
         this.entityManager.remove(this.seleccionar_Id(id));
     }
+    
+    //Typed Query
 
     @Override
     public List<Estudiante> seleccionarTodo() {
@@ -61,5 +64,34 @@ public class EstudianteRepositoryImpl implements EstudianteRepositrory {
         // return miQuery.getResultList().get(0);
         // return miQuery.getResultStream().findFirst().orElse(null);
         return miQuery.getResultList().getFirst();
+    }
+    //  1 Query (JPQL)
+    //  1.1 Named Query
+    @Override
+    public List<Estudiante> seleccionar_Genero(String genero) {
+        Query myQuery = this.entityManager.createNamedQuery("Estudiante.buscarPorGenero");
+        myQuery.setParameter("genero", genero);
+        return (List<Estudiante>) myQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionar_Genero_Typed(String genero) {
+        TypedQuery<Estudiante> myQuery = this.entityManager.createNamedQuery("Estudiante.buscarPorGenero", Estudiante.class);
+        myQuery.setParameter("genero", genero);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionar_Rango_Fechas(java.time.LocalDate fechaInicio, java.time.LocalDate fechaFin) {
+        TypedQuery<Estudiante> myQuery = this.entityManager.createNamedQuery("Estudiante.buscarPorRangoFechaNacimiento", Estudiante.class);
+        myQuery.setParameter("fechaInicio", fechaInicio);
+        myQuery.setParameter("fechaFin", fechaFin);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public Long seleccionar_contar() {
+        TypedQuery<Long> myQuery = this.entityManager.createNamedQuery("Estudiante.contar", Long.class);
+        return myQuery.getSingleResult();
     }
 }

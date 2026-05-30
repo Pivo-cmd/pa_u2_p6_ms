@@ -41,4 +41,26 @@ public class EstudianteService {
     public void consultarPorCedula(String cedula) {
         System.out.println(this.estudianteRepositoryImpl.seleccionar_Cedula(cedula));
     }
+
+    public void consultarPorGenero(String genero) {
+        for (Estudiante e : this.estudianteRepositoryImpl.seleccionar_Genero(genero)) {
+            System.out.println(e);
+        }
+    }
+
+    public void consultarPorGenero_Typed(String genero) {
+        for (Estudiante e : this.estudianteRepositoryImpl.seleccionar_Genero_Typed(genero)) {
+            System.out.println(e);
+        }
+    }
+
+    public void consultarPorRangoFechas(java.time.LocalDate fechaInicio, java.time.LocalDate fechaFin) {
+        for (Estudiante e : this.estudianteRepositoryImpl.seleccionar_Rango_Fechas(fechaInicio, fechaFin)) {
+            System.out.println(e);
+        }
+    }
+
+    public void contar() {
+        System.out.println("Total de estudiantes: " + this.estudianteRepositoryImpl.seleccionar_contar());
+    }
 }
