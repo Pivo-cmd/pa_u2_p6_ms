@@ -159,4 +159,111 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
         miQuery.setParameter("max", max);
         return (List<Profesor>)miQuery.getResultList();
     }
+
+    //Native Query
+    //Typed Query -> Native Query
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionar_Nombre_Native(String nombre) {
+        String query = "SELECT * FROM profesor " +
+                "WHERE LOWER(TRIM(prof_nombre)) LIKE LOWER(TRIM(:nombre)) " +
+                "ORDER BY prof_nombre ASC";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+
+        miQuery.setParameter("nombre", nombre);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionar_Apellido_Native(String apellido) {
+        String query = "SELECT * FROM profesor " +
+                "WHERE LOWER(TRIM(prof_apellido)) LIKE LOWER(TRIM(:apellido)) " +
+                "ORDER BY prof_apellido ASC";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+
+        miQuery.setParameter("apellido", apellido);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionar_Departamento_Native(String departamento) {
+        String query = "SELECT * FROM profesor " +
+                "WHERE LOWER(TRIM(prof_departamento)) LIKE LOWER(TRIM(:departamento)) " +
+                "ORDER BY prof_departamento ASC";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+
+        miQuery.setParameter("departamento", departamento);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    public Profesor seleccionar_Cedula_Native(String cedula) {
+        String query = "SELECT * FROM profesor " +
+                "WHERE TRIM(prof_cedula) LIKE TRIM(:cedula)";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+
+        miQuery.setParameter("cedula", cedula);
+        return (Profesor) miQuery.getSingleResult();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public Profesor seleccionar_Salario_Native(Double salario) {
+        String query = "SELECT * FROM profesor " +
+                "WHERE prof_salario >= :salario " +
+                "ORDER BY prof_salario ASC";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+        miQuery.setParameter("salario", salario);
+        List<Profesor> resultados = miQuery.getResultList();
+        return resultados.isEmpty() ? null : resultados.get(0);
+    }
+
+    //Named Query -> Native Query
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> salarioSuperiorPromedio_Native() {
+        String query = "SELECT * FROM profesor " +
+                "WHERE prof_salario > (SELECT AVG(prof_salario) FROM profesor)";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+        return (List<Profesor>) miQuery.getResultList();
+    }
+
+    @Override
+    public Profesor buscarSalarioMayor_Native() {
+        String query = "SELECT * FROM profesor " +
+                "WHERE prof_salario = (SELECT MAX(prof_salario) FROM profesor)";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+        return (Profesor) miQuery.getSingleResult();
+    }
+
+    @Override
+    public Profesor buscarSalarioMenor_Native() {
+        String query = "SELECT * FROM profesor " +
+                "WHERE prof_salario = (SELECT MIN(prof_salario) FROM profesor)";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+        return (Profesor) miQuery.getSingleResult();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> listar_Salario_Native() {
+        String query = "SELECT * FROM profesor " +
+                "ORDER BY prof_salario ASC";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+        return (List<Profesor>) miQuery.getResultList();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> listarRangoSalario_Native(Double min, Double max) {
+        String query = "SELECT * FROM profesor " +
+                "WHERE prof_salario BETWEEN :min AND :max " +
+                "ORDER BY prof_salario ASC";
+        Query miQuery = this.entityManager.createNativeQuery(query, Profesor.class);
+        miQuery.setParameter("min", min);
+        miQuery.setParameter("max", max);
+        return (List<Profesor>) miQuery.getResultList();
+    }
 }

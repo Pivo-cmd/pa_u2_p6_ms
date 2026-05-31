@@ -77,4 +77,46 @@ public class ProfesorService {
     public void consultarSalariosRango(Double min, Double max) {
         this.profesorRepositoryImpl.listarRangoSalario(min, max).forEach(System.out::println);
     }
+
+    //Typed Query -> Native Query
+    public void consultarNombreNative(String nombre) {
+        this.profesorRepositoryImpl.seleccionar_Nombre_Native(nombre).forEach(System.out::println);
+    }
+
+    public void consultarApellidoNative(String apellido) {
+        this.profesorRepositoryImpl.seleccionar_Apellido_Native(apellido).forEach(System.out::println);
+    }
+
+    public void consultarDepartamentoNative(String departamento) {
+        this.profesorRepositoryImpl.seleccionar_Departamento_Native(departamento).forEach(System.out::println);
+    }
+
+    public void consultarCedulaNative(String cedula) {
+        System.out.println(this.profesorRepositoryImpl.seleccionar_Cedula_Native(cedula));
+    }
+
+    public void consultarSalarioNative(Double salario) {
+        System.out.println(this.profesorRepositoryImpl.seleccionar_Salario_Native(salario));
+    }
+
+    //Named Query -> Native Query
+    public void consultarSalariosSuperioresPromedioNative() {
+        this.profesorRepositoryImpl.salarioSuperiorPromedio_Native().forEach(System.out::println);
+    }
+
+    public void consultarMayorSalarioNative() {
+        System.out.println(this.profesorRepositoryImpl.buscarSalarioMayor_Native());
+    }
+
+    public void consultarMenorSalarioNative() {
+        System.out.println(this.profesorRepositoryImpl.buscarSalarioMenor_Native());
+    }
+
+    public void listarSalariosNative() {
+        this.profesorRepositoryImpl.listar_Salario_Native().forEach(System.out::println);
+    }
+
+    public void consultarSalariosRangoNative(Double min, Double max) {
+        this.profesorRepositoryImpl.listarRangoSalario_Native(min, max).forEach(System.out::println);
+    }
 }

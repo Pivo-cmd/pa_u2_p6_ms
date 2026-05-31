@@ -38,4 +38,27 @@ public interface ProfesorRepository {
     public List<Profesor> listar_Salario();
 
     public List<Profesor> listarRangoSalario(Double min, Double max);
+
+    //----Native Query
+    //Typed Query -> Native Query
+    public List<Profesor> seleccionar_Nombre_Native(String nombre);
+
+    public List<Profesor> seleccionar_Apellido_Native(String apellido);
+
+    public List<Profesor> seleccionar_Departamento_Native(String departamento);
+
+    public Profesor seleccionar_Cedula_Native(String cedula);
+
+    public Profesor seleccionar_Salario_Native(Double salario);
+
+    //Named Query -> Native Query
+    public List<Profesor> salarioSuperiorPromedio_Native();
+
+    public Profesor buscarSalarioMayor_Native();
+
+    public Profesor buscarSalarioMenor_Native();
+
+    public List<Profesor> listar_Salario_Native();
+
+    public List<Profesor> listarRangoSalario_Native(Double min, Double max);
 }
