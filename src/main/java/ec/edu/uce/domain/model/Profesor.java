@@ -5,11 +5,25 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "profesor")
+@NamedQueries({
+    @NamedQuery(name = "Profesor.salarioSuperiorPromedio",
+    query = "SELECT p FROM Profesor p WHERE p.salario > (SELECT AVG(p2.salario) FROM Profesor p2)"),
+    @NamedQuery(name = "Profesor.buscarSalarioMayor",
+    query = "SELECT p FROM Profesor p WHERE p.salario = (SELECT MAX(p2.salario) FROM Profesor p2)"),
+    @NamedQuery(name = "Profesor.buscarSalarioMenor",
+    query = "SELECT p FROM Profesor p WHERE p.salario = (SELECT MIN(p2.salario) FROM Profesor p2)"),
+    @NamedQuery(name = "Profesor.listarOrdenSalario",
+    query = "SELECT p FROM Profesor p ORDER BY p.salario DESC"),
+    @NamedQuery(name = "Profesor.listarRangoSalario",
+    query = "SELECT p FROM Profesor p WHERE p.salario BETWEEN :min AND :max")
+})
 public class Profesor {
     @Id
     @SequenceGenerator(name = "seq_generador", sequenceName = "seq_profesor", allocationSize = 1)

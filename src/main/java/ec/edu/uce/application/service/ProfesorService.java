@@ -57,4 +57,24 @@ public class ProfesorService {
     public void consultarPorDepartamento(String departamento) {
         System.out.println(this.profesorRepositoryImpl.seleccionar_Departamento(departamento));
     }
+
+    public void consultarSalariosSuperioresPromedio() {
+        this.profesorRepositoryImpl.salarioSuperiorPromedio().forEach(System.out::println);
+    }
+
+    public void consultarMayorSalario() {
+        System.out.println(this.profesorRepositoryImpl.buscarSalarioMayor());
+    }
+
+    public void consultarMenorSalario() {
+        System.out.println(this.profesorRepositoryImpl.buscarSalarioMenor());
+    }
+    
+    public void listarSalarios() {
+        this.profesorRepositoryImpl.listar_Salario().forEach(System.out::println);
+    }
+
+    public void consultarSalariosRango(Double min, Double max) {
+        this.profesorRepositoryImpl.listarRangoSalario(min, max).forEach(System.out::println);
+    }
 }

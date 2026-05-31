@@ -19,8 +19,8 @@ public class Main {
         @Override
         public int run(String... args) {
             System.out.println("\n" + "Conectandose a base de datos" + "\n");
-            Profesor p1 = new Profesor();
-            
+            // Profesor p1 = new Profesor();
+            /* 
             p1.setCedula("145678912");
             p1.setNombre("Martha");
             p1.setApellido("Rodriguez");
@@ -30,16 +30,12 @@ public class Main {
             p1.setDepartamento("Letras");
             p1.setCorreo("RodriguezMartha@temp.org");
             this.service.guardar(p1);
-  
-            this.service.buscarTodos();
-            this.service.consultarPorNombre("michael");
-            //No es apellido, esto para una prueba de resistencia a fallo de busqueda
-            this.service.consultarPorApellido("eva");
-            this.service.consultarPorCedula("17410901");
-            this.service.consultarPorSalario(1200.0);
-            this.service.consultarPorTitulo("INGENIERO");
-            this.service.consultarPorDepartamento("sisTEMAs");
-            this.service.consultarPorCorreo("GonzalesEdu@temp.org");
+             */
+            this.service.consultarSalariosSuperioresPromedio();
+            this.service.consultarMayorSalario();
+            this.service.consultarMenorSalario();
+            this.service.listarSalarios();
+            this.service.consultarSalariosRango(1000.0, 1100.0);
 
             return 0;
         }

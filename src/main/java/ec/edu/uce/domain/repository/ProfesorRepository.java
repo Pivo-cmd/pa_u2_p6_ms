@@ -29,4 +29,13 @@ public interface ProfesorRepository {
 
     public List<Profesor> seleccionar_Departamento(String departamento);
 
+    public List<Profesor> salarioSuperiorPromedio();
+
+    public Profesor buscarSalarioMayor();
+
+    public Profesor buscarSalarioMenor();
+
+    public List<Profesor> listar_Salario();
+
+    public List<Profesor> listarRangoSalario(Double min, Double max);
 }

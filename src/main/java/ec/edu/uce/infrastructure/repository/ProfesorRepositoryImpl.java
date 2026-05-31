@@ -7,6 +7,7 @@ import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -123,5 +124,39 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
         miQuery.setParameter("departamento", departamento);
 
         return miQuery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> salarioSuperiorPromedio() {
+        TypedQuery<Profesor> miQuery = this.entityManager.createNamedQuery("Profesor.salarioSuperiorPromedio", Profesor.class);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    public Profesor buscarSalarioMayor() {
+        TypedQuery<Profesor> miQuery = this.entityManager.createNamedQuery("Profesor.buscarSalarioMayor", Profesor.class);
+        return miQuery.getSingleResult();
+    }
+
+    @Override
+    public Profesor buscarSalarioMenor() {
+        TypedQuery<Profesor> miQuery = this.entityManager.createNamedQuery("Profesor.buscarSalarioMenor", Profesor.class);
+        return miQuery.getSingleResult();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> listar_Salario() {
+        Query miQuery = this.entityManager.createNamedQuery("Profesor.listarOrdenSalario");
+        return (List<Profesor>) miQuery.getResultList();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> listarRangoSalario(Double min, Double max) {
+        Query miQuery = this.entityManager.createNamedQuery("Profesor.listarRangoSalario");
+        miQuery.setParameter("min", min);
+        miQuery.setParameter("max", max);
+        return (List<Profesor>)miQuery.getResultList();
     }
 }
