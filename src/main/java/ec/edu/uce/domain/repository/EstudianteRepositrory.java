@@ -29,4 +29,10 @@ public interface EstudianteRepositrory {
     public Long seleccionar_contar();
 
     public List<Estudiante> seleccionarTodo_Native();
+
+    public List<Estudiante> seleccionarTodo_Criteria();
+
+    public List<Estudiante> seleccionar_Nombre_Criteria(String nombre);
+
+    public List<Estudiante> seleccionar_dinamico_Criteria(String nombre, String apellido);
 }

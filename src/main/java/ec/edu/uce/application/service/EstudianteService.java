@@ -70,4 +70,22 @@ public class EstudianteService {
         }
     }
 
+    public void consultarTodo_criteriaApi() {
+        for (Estudiante e : this.estudianteRepositoryImpl.seleccionarTodo_Criteria()) {
+            System.out.println(e);
+        }
+    }
+
+    public void consultarPorNombre_Criteria(String nombre) {
+        for (Estudiante e : this.estudianteRepositoryImpl.seleccionar_Nombre_Criteria(nombre)) {
+            System.out.println(e);
+        }
+    }
+
+    public void consultarDinamico_Criteria(String nombre, String apellido) {
+        for (Estudiante e : this.estudianteRepositoryImpl.seleccionar_dinamico_Criteria(nombre, apellido)) {
+            System.out.println(e);
+        }
+    }
+
 }

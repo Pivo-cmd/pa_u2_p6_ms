@@ -30,8 +30,14 @@ public class Main {
               e1.setCedula("17283778");
               this.service.guardar(e1);
             */
-
-            this.service.consultarTodo_Native();
+            System.out.println("\n" + "Caso ideal nombre y apellido" + "\n");
+            this.service.consultarDinamico_Criteria("Lupe", "Baltazar");
+            System.out.println("\n" + "Caso Apellido Null" + "\n");
+            this.service.consultarDinamico_Criteria("Eva", null);
+            System.out.println("\n" + "Caso Nombre Null" + "\n");
+            this.service.consultarDinamico_Criteria(null, "Flores");
+            System.out.println("\n" + "Caso Nombre y Apellido Null" + "\n");
+            this.service.consultarDinamico_Criteria(null, null);
             return 0;
         }
     }

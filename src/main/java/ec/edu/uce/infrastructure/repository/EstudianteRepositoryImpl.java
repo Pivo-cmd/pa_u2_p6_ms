@@ -1,5 +1,6 @@
 package ec.edu.uce.infrastructure.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
@@ -9,6 +10,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.Query;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -102,5 +107,62 @@ public class EstudianteRepositoryImpl implements EstudianteRepositrory {
         Query myQuery = this.entityManager.createNativeQuery
         ("SELECT * FROM estudiante", Estudiante.class);
         return myQuery.getResultList();
+    }
+
+    //3 Criteria API Query
+    @Override
+    public List<Estudiante> seleccionarTodo_Criteria() {
+        //1. Se crea una instancia de la clase que será la encargada de construir la consulta
+        CriteriaBuilder cb = this.entityManager.getCriteriaBuilder();
+        //2. Definir el tipo objeto que retorna la consulta
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+        //3. Se define las entidades del FROM
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+        //Definir el tipo de SQL a trabajar (SELECT, UPDATE, DELETE)
+        myQuery.select(root);
+        //----------Terminado la construccion de la consulta
+        //4. Transformar la consulta a un TypedQuery para su ejecución
+        TypedQuery<Estudiante> query = this.entityManager.createQuery(myQuery);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionar_Nombre_Criteria(String nombre) {
+        CriteriaBuilder cb = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+        //Predicate: Es la clase que representa las condiciones del WHERE
+        //El metodo equal recibe 2 argumentos
+        //1 el atributo a comparar
+        //2 el valor a comparar
+        Predicate pred1 = cb.equal(root.get("nombre"), nombre);
+        //myQuery selecciona el root y se le asigna la condición del WHERE
+        myQuery.select(root).where(pred1);
+        TypedQuery<Estudiante> query = this.entityManager.createQuery(myQuery);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionar_dinamico_Criteria(String nombre, String apellido) {
+        // Se construye el select de distintas opciones
+        // Recibe nombre y apellido siempre y cuando los valores no sean nulos 
+        // Si ambos son nulos, se selecciona todo
+        CriteriaBuilder cb = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+
+        List<Predicate> cond = new ArrayList<>();
+        if (nombre != null) {
+            Predicate pred1 = cb.equal(root.get("nombre"), nombre);
+            cond.add(pred1);
+        } 
+        if (apellido != null) {
+            Predicate pred2 = cb.equal(root.get("apellido"), apellido);
+            cond.add(pred2);
+        }
+
+        myQuery.select(root).where(cond);
+        TypedQuery<Estudiante> query = this.entityManager.createQuery(myQuery);
+        return query.getResultList();
     }
 }
