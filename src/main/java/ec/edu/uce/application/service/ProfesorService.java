@@ -119,4 +119,22 @@ public class ProfesorService {
     public void consultarSalariosRangoNative(Double min, Double max) {
         this.profesorRepositoryImpl.listarRangoSalario_Native(min, max).forEach(System.out::println);
     }
+
+    public void consultaDinamica(String departamento, String genero, Double salarioMinimo ){
+        for (Profesor x: this.profesorRepositoryImpl.buscadorDinamico(departamento, genero, salarioMinimo)){
+            System.out.println(x);
+        }
+    }
+
+    public void consultarNombreCoincidencia(String patron){
+        for(Profesor x: this.profesorRepositoryImpl.buscarCoincidencia_Criteria(patron)){
+            System.out.println(x);
+        }
+    }
+
+    public void consultarSalarioMayorA (Double limiteMin){
+        for(Profesor x: this.profesorRepositoryImpl.salarioMayorVal_Criteria(limiteMin)){
+            System.out.println(x);
+        }
+    }
 }

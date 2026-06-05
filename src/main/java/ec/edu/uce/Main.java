@@ -30,18 +30,17 @@ public class Main {
             p1.setCorreo("RodriguezMartha@temp.org");
             this.service.guardar(p1);
              */
-            //Typed Query -> Native Query
-            this.service.consultarNombreNative("Eduardo");
-            this.service.consultarApellidoNative("Lima");
-            this.service.consultarDepartamentoNative("Sistemas");
-            this.service.consultarCedulaNative("145678912");
-            this.service.consultarSalarioNative(1250.00);
-            //Named Query -> Native Query
-            this.service.consultarSalariosSuperioresPromedioNative();
-            this.service.consultarMayorSalarioNative();
-            this.service.consultarMenorSalarioNative();
-            this.service.listarSalariosNative();
-            this.service.consultarSalariosRangoNative(1000.0, 1100.0);
+            //CASO 1 
+            service.consultaDinamica(null, null, null);
+            //CASO 2 (Departamento null)
+            service.consultaDinamica(null, "Femenino", 1150.0);
+            //CASO 3 (Genero null)
+            service.consultaDinamica("Informatica", null, 1200.0);
+            //CASO 4 (SalaioMin null)
+            service.consultaDinamica("Matematicas", "Femenino", null);
+            
+            service.consultarNombreCoincidencia("ia");
+            service.consultarSalarioMayorA(1200.0);
             return 0;
         }
     }

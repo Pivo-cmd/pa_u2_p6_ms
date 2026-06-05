@@ -1,5 +1,6 @@
 package ec.edu.uce.infrastructure.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Profesor;
@@ -9,6 +10,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -266,4 +271,49 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
         miQuery.setParameter("max", max);
         return (List<Profesor>) miQuery.getResultList();
     }
+
+    @Override
+    public List<Profesor> buscadorDinamico(String departamento, String genero, Double salarioMin) {
+        CriteriaBuilder cons = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Profesor> consulta = cons.createQuery(Profesor.class);
+        Root<Profesor> tabla = consulta.from(Profesor.class);
+        List<Predicate> condiciones = new ArrayList<>();
+        if (departamento != null){
+            Predicate condDepartamento = cons.equal(tabla.get("departamento"), departamento);
+            condiciones.add(condDepartamento);
+        }
+        if (genero != null){
+            Predicate condGenero = cons.equal(tabla.get("genero"), genero);
+            condiciones.add(condGenero);
+        }
+        if (salarioMin != null){
+            Predicate condSalario = cons.greaterThanOrEqualTo(tabla.get("salario"), salarioMin);
+            condiciones.add(condSalario);
+        }
+        consulta.select(tabla).where(condiciones);
+        return this.entityManager.createQuery(consulta).getResultList();
+    }
+
+    @Override
+    public List<Profesor> salarioMayorVal_Criteria(Double val) {
+        CriteriaBuilder cons = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Profesor> consulta = cons.createQuery(Profesor.class);
+        Root<Profesor> tabla = consulta.from(Profesor.class);
+        Predicate p1 = cons.gt(tabla.get("salario"), val);
+        consulta.select(tabla).where(p1);
+        return this.entityManager.createQuery(consulta).getResultList();
+    }
+
+    @Override
+    public List<Profesor> buscarCoincidencia_Criteria(String patron) {
+        CriteriaBuilder cons = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Profesor> consulta = cons.createQuery(Profesor.class);
+        Root<Profesor> tabla = consulta.from(Profesor.class);
+        Predicate p1 = cons.like(tabla.get("nombre"), "%" +patron+ "%");
+        consulta.select(tabla).where(p1);
+        return this.entityManager.createQuery(consulta).getResultList();
+    }
+
+    
+    
 }

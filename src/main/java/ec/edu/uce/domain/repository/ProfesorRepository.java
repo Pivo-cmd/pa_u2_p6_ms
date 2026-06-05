@@ -61,4 +61,11 @@ public interface ProfesorRepository {
     public List<Profesor> listar_Salario_Native();
 
     public List<Profesor> listarRangoSalario_Native(Double min, Double max);
+
+    public List<Profesor> salarioMayorVal_Criteria(Double val);
+
+    public List<Profesor> buscadorDinamico(String departamento, String genero, Double salarioMin);
+
+    public List<Profesor> buscarCoincidencia_Criteria(String patron);
+
 }
