@@ -1,6 +1,11 @@
 package ec.edu.uce;
 
-import ec.edu.uce.application.service.ProfesorService;
+import java.time.LocalDate;
+
+import ec.edu.uce.application.service.MatriculaService;
+import ec.edu.uce.application.service.VehiculoService;
+import ec.edu.uce.domain.model.Matricula;
+import ec.edu.uce.domain.model.Vehiculo;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -14,33 +19,26 @@ public class Main {
 
     public static class App implements QuarkusApplication {
         @Inject
-        private ProfesorService service;
+        private VehiculoService vs;
+        @Inject
+        private MatriculaService ms;
         @Override
         public int run(String... args) {
             System.out.println("\n" + "Conectandose a base de datos" + "\n");
-            // Profesor p1 = new Profesor();
-            /* 
-            p1.setCedula("145678912");
-            p1.setNombre("Martha");
-            p1.setApellido("Rodriguez");
-            p1.setGenero("Femenino");
-            p1.setSalario(1255.00);
-            p1.setTitulo("Licenciatura");
-            p1.setDepartamento("Letras");
-            p1.setCorreo("RodriguezMartha@temp.org");
-            this.service.guardar(p1);
-             */
-            //CASO 1 
-            service.consultaDinamica(null, null, null);
-            //CASO 2 (Departamento null)
-            service.consultaDinamica(null, "Femenino", 1150.0);
-            //CASO 3 (Genero null)
-            service.consultaDinamica("Informatica", null, 1200.0);
-            //CASO 4 (SalaioMin null)
-            service.consultaDinamica("Matematicas", "Femenino", null);
             
-            service.consultarNombreCoincidencia("ia");
-            service.consultarSalarioMayorA(1200.0);
+            Vehiculo v1 = new Vehiculo();
+            v1.setModelo("Corolla");
+            v1.setMarca("Toyota");
+            v1.setAnio(2020);
+            vs.agregarVehiculo(v1);
+            
+            Matricula m1 = new Matricula();
+            m1.setCodigo("MAT001");
+            m1.setFechaEmision(LocalDate.of(2023, 1, 1));
+            m1.setVehiculo(v1);
+            ms.agregarMatricula(m1);
+
+            ms.buscarYMostrarMatricula(1);
             return 0;
         }
     }
