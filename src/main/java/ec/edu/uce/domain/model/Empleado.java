@@ -2,6 +2,7 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,8 +26,8 @@ public class Empleado {
     @Column(name = "emp_fechaIngreso")
     private LocalDateTime fechaIngreso;
     //En la tabla secundaria se crea el atributo de la tabla padre
-    @OneToOne    //relacion de uno a uno
-    @JoinColumn(name = "empl_ciudadano") //llave foranea
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "empl_ciudadano") 
     private Ciudadano ciudadano;
     public Integer getId() {
         return id;
