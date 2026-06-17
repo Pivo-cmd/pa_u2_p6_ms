@@ -27,18 +27,17 @@ public class Main {
             System.out.println("\n" + "Conectandose a base de datos" + "\n");
             
             Vehiculo v1 = new Vehiculo();
-            v1.setModelo("Corolla");
-            v1.setMarca("Toyota");
-            v1.setAnio(2020);
-            vs.agregarVehiculo(v1);
+            v1.setModelo("S23");
+            v1.setMarca("ZUZU");
+            v1.setAnio(2021);
+            // vs.agregarVehiculo(v1);
             
             Matricula m1 = new Matricula();
-            m1.setCodigo("MAT001");
-            m1.setFechaEmision(LocalDate.of(2023, 1, 1));
+            m1.setCodigo("ZAS1011");
+            m1.setFechaEmision(LocalDate.of(2023, 3, 4));
             m1.setVehiculo(v1);
             ms.agregarMatricula(m1);
 
-            ms.buscarYMostrarMatricula(1);
             return 0;
         }
     }
