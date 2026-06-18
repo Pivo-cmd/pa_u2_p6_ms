@@ -1,8 +1,5 @@
 package ec.edu.uce.application.service;
 
-import java.time.LocalDateTime;
-
-import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Empleado;
 import ec.edu.uce.infrastructure.repository.EmpleadoRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;

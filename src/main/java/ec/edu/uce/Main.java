@@ -1,11 +1,12 @@
 package ec.edu.uce;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.edu.uce.application.service.CiudadanoService;
-import ec.edu.uce.application.service.EmpleadoService;
-import ec.edu.uce.domain.model.Ciudadano;
-import ec.edu.uce.domain.model.Empleado;
+import ec.edu.uce.application.service.ClienteService;
+import ec.edu.uce.domain.model.Cliente;
+import ec.edu.uce.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -19,24 +20,30 @@ public class Main {
 
     public static class App implements QuarkusApplication {
         @Inject
-        CiudadanoService cs;
-        @Inject
-        EmpleadoService es;
+        private ClienteService cs;
         @Override
         public int run(String... args) {
             System.out.println("\n" + "Conectandose a base de datos" + "\n");
-            Ciudadano c1 = new Ciudadano();
-            c1.setNombre("Lucas");
-            c1.setApellido("Pineda TR");
-            c1.setFechaNacimiento(LocalDateTime.now());
-            // cs.guardar(c1);
-            // System.out.println(c1.getId());
-            
-            Empleado e1 = new Empleado();
-            e1.setSalario(null);
-            e1.setFechaIngreso(LocalDateTime.now());
-            e1.setCiudadano(c1);
-            es.guardar(e1);
+            Cliente c1 = new Cliente();
+            c1.setCedula("123456789");
+            c1.setNombre("Edardo");
+            c1.setApellido("Garcia");
+
+            //Pedidos
+            Pedido p1 = new Pedido();
+            p1.setTotal(100.0);
+            p1.setFecha(LocalDate.of(2000, 10, 2));
+            p1.setCliente(c1);
+            Pedido p2 = new Pedido();
+            p2.setTotal(200.0);
+            p2.setFecha(LocalDate.of(2001,10, 5));
+            p2.setCliente(c1);
+            List<Pedido> pedidos = new ArrayList<>();
+            pedidos.add(p1);
+            pedidos.add(p2);
+
+            c1.setPedidos(pedidos);
+            cs.guardar(c1);
             return 0;
         }
     }
