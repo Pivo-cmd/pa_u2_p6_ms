@@ -10,8 +10,6 @@ import jakarta.transaction.Transactional;
 public class EmpleadoService {
     @Inject
     private EmpleadoRepositoryImpl repo;
-    @Inject
-    private CiudadanoService cs;
     @Transactional
     public void guardar(Empleado empleado) {
         // Ciudadano c1 = new Ciudadano();
