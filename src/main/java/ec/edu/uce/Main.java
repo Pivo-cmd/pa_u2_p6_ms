@@ -1,11 +1,12 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.edu.uce.application.service.MatriculaService;
-import ec.edu.uce.application.service.VehiculoService;
-import ec.edu.uce.domain.model.Matricula;
-import ec.edu.uce.domain.model.Vehiculo;
+import ec.edu.uce.application.service.UsuarioService;
+import ec.edu.uce.domain.model.Publicacion;
+import ec.edu.uce.domain.model.Usuario;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -19,25 +20,32 @@ public class Main {
 
     public static class App implements QuarkusApplication {
         @Inject
-        private VehiculoService vs;
-        @Inject
-        private MatriculaService ms;
+        private UsuarioService us;
+
         @Override
         public int run(String... args) {
             System.out.println("\n" + "Conectandose a base de datos" + "\n");
+            Usuario u1 = new Usuario();
+            u1.setNombre("Mario");
+            u1.setEmail("mario@test.com");
             
-            Vehiculo v1 = new Vehiculo();
-            v1.setModelo("S23");
-            v1.setMarca("ZUZU");
-            v1.setAnio(2021);
-            // vs.agregarVehiculo(v1);
-            
-            Matricula m1 = new Matricula();
-            m1.setCodigo("ZAS1011");
-            m1.setFechaEmision(LocalDate.of(2023, 3, 4));
-            m1.setVehiculo(v1);
-            ms.agregarMatricula(m1);
+            List<Publicacion> posts = new ArrayList<>();
 
+            Publicacion p1 = new Publicacion();
+            p1.setTitulo("Publicacion de mario");
+            p1.setFecha(LocalDate.of(2002, 1, 1));
+            p1.setAutor(u1);
+
+            Publicacion p2 = new Publicacion();
+            p2.setTitulo("Poema de vida");
+            p2.setFecha(LocalDate.of(2002, 1, 1));
+            p2.setAutor(u1);
+            posts.add(p1);
+            posts.add(p2);
+            
+            u1.setPublicaciones(posts);
+            us.agregarUsuario(u1);
+            us.buscarYMostrarUsuario(7);
             return 0;
         }
     }
