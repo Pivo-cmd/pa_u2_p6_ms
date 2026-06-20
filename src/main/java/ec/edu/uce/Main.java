@@ -1,12 +1,11 @@
 package ec.edu.uce;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
-import ec.edu.uce.application.service.ClienteService;
-import ec.edu.uce.domain.model.Cliente;
-import ec.edu.uce.domain.model.Pedido;
+import ec.edu.uce.application.service.AlumnoService;
+import ec.edu.uce.application.service.MateriaService;
+import ec.edu.uce.domain.model.Alumno;
+import ec.edu.uce.domain.model.Materia;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -20,30 +19,53 @@ public class Main {
 
     public static class App implements QuarkusApplication {
         @Inject
-        private ClienteService cs;
+        private  AlumnoService alumSer;
+        @Inject
+        private  MateriaService matSer;
         @Override
         public int run(String... args) {
             System.out.println("\n" + "Conectandose a base de datos" + "\n");
-            Cliente c1 = new Cliente();
-            c1.setCedula("123456789");
-            c1.setNombre("Edardo");
-            c1.setApellido("Garcia");
+            //Alumno que tomo dos materias
+            /* 
+            Alumno a1 = new Alumno();
+            a1.setNombre("Miguel");
 
-            //Pedidos
-            Pedido p1 = new Pedido();
-            p1.setTotal(100.0);
-            p1.setFecha(LocalDate.of(2000, 10, 2));
-            p1.setCliente(c1);
-            Pedido p2 = new Pedido();
-            p2.setTotal(200.0);
-            p2.setFecha(LocalDate.of(2001,10, 5));
-            p2.setCliente(c1);
-            List<Pedido> pedidos = new ArrayList<>();
-            pedidos.add(p1);
-            pedidos.add(p2);
+            Materia m1 = new Materia();
+            m1.setNombre("Matematica");
+            m1.setNumCreditos(3);
+            Materia m2 = new Materia();
+            m2.setNombre("Fisica");
+            m2.setNumCreditos(3);
+            
+            List<Materia> materias = List.of(m1,m2);
+            a1.setMaterias(materias);
 
-            c1.setPedidos(pedidos);
-            cs.guardar(c1);
+            alumSer.guardar(a1);
+            */
+            /*  
+            Materia m3 = new Materia();
+            m3.setNombre("Ortografia");
+            m3.setNumCreditos(2);
+            
+            Alumno a2 = new Alumno();
+            a2.setNombre("Marco");
+            a2.setMaterias(List.of(m3));
+            
+            Alumno a3 = new Alumno();
+            a3.setNombre("Dario");
+            a3.setMaterias(List.of(m3));
+
+            List<Alumno> alumnos = List.of(a2,a3);
+            m3.setAlumnos(alumnos);
+            matSer.guardar(m3);
+            */
+
+            for (Alumno x: matSer.buscar(4).getAlumnos()) {
+                System.out.println(x);
+            }
+            for (Materia x: alumSer.buscar(2).getMaterias()) {
+                System.out.println(x);
+            }
             return 0;
         }
     }
