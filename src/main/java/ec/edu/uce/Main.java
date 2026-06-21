@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.application.service.ActorService;
+import ec.edu.uce.application.service.PeliculaService;
 import ec.edu.uce.domain.model.Actor;
 import ec.edu.uce.domain.model.Pelicula;
 import io.quarkus.runtime.Quarkus;
@@ -20,28 +21,37 @@ public class Main {
     public static class App implements QuarkusApplication {
         @Inject
         private ActorService as;
+        @Inject
+        private PeliculaService ps;
 
         @Override
         public int run(String... args) {
             System.out.println("\n" + "Conectandose a base de datos" + "\n");
-            Actor a1 = new Actor();
-            a1.setNombre("Richard");
-            a1.setAniosExperiencia(5);
-            
-            List<Pelicula> peliculas = new ArrayList<>();
-            Pelicula p1 = new Pelicula();
-            p1.setTitulo("Sin miedo");
-            p1.setGenero("Terror");
-            peliculas.add(p1);
-            
-            Pelicula p2 = new Pelicula();
-            p2.setTitulo("El gran escape");
-            p2.setGenero("Accion");
-            peliculas.add(p2);
+            Pelicula p3 = new Pelicula();
+            p3.setTitulo("Atraco");
+            p3.setGenero("Accion");
 
-            a1.setPeliculas(peliculas);
-            as.agregarActor(a1);
-            as.buscarYMostrarActor(a1.getId());
+            Actor a2 = new Actor();
+            a2.setNombre("Lucas");
+            a2.setAniosExperiencia(7);
+
+            Actor a3 = new Actor();
+            a3.setNombre("Nicolas");
+            a3.setAniosExperiencia(8);
+            
+            List<Actor> casting = List.of(a2,a3);
+            p3.setActores(casting);
+            ps.agregar(p3);
+
+            for (Actor a: ps.buscarPorId(12).getActores()){
+                System.out.println("Actores participantes de la pelicula");
+                System.out.println(a);
+            }
+
+            for (Pelicula p: as.buscarPorId(2).getPeliculas()){
+                System.out.println("Peliculas protagonizadas por el actor");
+                System.out.println(p);
+            }
             return 0;
         }
     }

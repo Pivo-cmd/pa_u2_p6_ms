@@ -22,4 +22,7 @@ public class ActorService {
             System.out.println("Actor no encontrado");
         }
     }
+    public Actor buscarPorId(Integer id){
+        return this.actrepo.buscarActor(id);
+    }
 }
