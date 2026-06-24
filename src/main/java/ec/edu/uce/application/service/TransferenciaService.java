@@ -24,9 +24,7 @@ public class TransferenciaService {
         return repo.buscar(id);
     }
 
-    public void transferir(String numorigen,
-            String numDestino,
-            BigDecimal monto) {
+    public void transferir(String numorigen, String numDestino, BigDecimal monto) {
         CuentaBancaria origen = cuentaRepo.buscarPorNumeroCuenta(numorigen);
         CuentaBancaria destino = cuentaRepo.buscarPorNumeroCuenta(numDestino);
         if (origen == null) {

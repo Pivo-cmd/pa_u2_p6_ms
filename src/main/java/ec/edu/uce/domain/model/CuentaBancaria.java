@@ -27,10 +27,11 @@ public class CuentaBancaria {
     private String numeroCuenta;
     @Column(name = "saldo")
     private BigDecimal saldo;
-    @OneToMany(mappedBy = "cuentaOrigen", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<Transferencia> transferenciasRealizadas = new ArrayList<>();
-    @OneToMany(mappedBy = "cuentaDestino", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<Transferencia> transferenciasRecibidas = new ArrayList<>();
+
+     @OneToMany(mappedBy = "cuentaOrigen", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+     private List<Transferencia> transferenciasRealizadas = new ArrayList<>();
+     @OneToMany(mappedBy = "cuentaDestino", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+     private List<Transferencia> transferenciasRecibidas = new ArrayList<>();
 
     public Integer getId() {
         return id;
